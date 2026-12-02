@@ -1,6 +1,6 @@
 # Elastoplastic Constitutive Law
 
-A C++ constitutive-material implementation for small-strain and finite-strain
+Constitutive-material implementation for small-strain and finite-strain
 elastoplasticity. It is designed to be called by a separate element class at each integration point.
 
 The current material model combines isotropic Hencky elasticity, associative
