@@ -14,7 +14,7 @@ formulation uses a multiplicative plastic state and logarithmic elastic strain.
 The second Piola-Kirchhoff stress is obtained from the Kirchhoff stress as
 
 $$
-S_{AB}=F^{-1}_{Ai}\\tau_{ij}\F^{-T}_{jB},
+S_{AB}=F^{-1}_{Ai} \tau_{ij}\F^{-T}_{jB},
 \qquad\text{or, in matrix form,}\qquad
 \mathbf{S}=\mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}.
 $$
