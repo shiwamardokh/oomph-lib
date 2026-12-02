@@ -39,7 +39,7 @@ Here $\mathbf{C}=\mathbf{F}^{T}\mathbf{F}$ is the right Cauchy-Green
 deformation tensor, and $(\mathbb{C}\$ denotes the fourth-order material
 tangent returned in `C_mat`. Thus, the conversion implemented by
 `to_second_piola_kirchhoff` uses the convention
-$(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\$.
+$(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\)$.
 
 The element-side convention must be matched explicitly:
 
