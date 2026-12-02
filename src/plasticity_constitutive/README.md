@@ -22,7 +22,7 @@ $$
 The spatial tangent conversion first forms
 
 $$
-c_{\tau\,ijkl}=J\a_{ijkl}-\delta_{ik}\tau_{jl},
+c_{\tau\,ijkl}=J a_{ijkl}-\delta_{ik} \tau_{jl},
 \qquad J=\det(\mathbf{F}),
 $$
 
@@ -31,7 +31,7 @@ then pulls it back to the material configuration:
 $$
 \mathbb{C}_{ABCD}
 =2\frac{\partial S_{AB}}{\partial C_{CD}}
-=F^{-1}_{Ai}\F^{-1}_{Bj}\F^{-1}_{Ck}\F^{-1}_{Dl}\
+=F^{-1}_{Ai} F^{-1}_{Bj} F^{-1}_{Ck} F^{-1}_{Dl} 
   c_{\tau\,ijkl}.
 $$
 
@@ -44,10 +44,10 @@ $(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\$.
 The element-side convention must be matched explicitly:
 
 - If the element expects
-  $(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\)$, use `C_mat` as
+  $(\mathbb{C}=2\ \partial\mathbf{S}/ \partial\mathbf{C}\)$, use `C_mat` as
   returned (currently the code returns `C_mat`).
 - If it expects
-  $(\partial\mathbf{S}/\partial\mathbf{C}\)$, use
+  $(\partial\mathbf{S}/ \partial\mathbf{C}\)$, use
   $\mathbb{C}/2\)$ instead.
 
 In Cartesian coordinates oomph-lib's deformed metric $(\mathbf{G}\)$ equals
