@@ -36,22 +36,22 @@ $$
 $$
 
 Here $\mathbf{C}=\mathbf{F}^{T}\mathbf{F}$ is the right Cauchy-Green
-deformation tensor, and \(\mathbb{C}\) denotes the fourth-order material
+deformation tensor, and $(\mathbb{C}\$ denotes the fourth-order material
 tangent returned in `C_mat`. Thus, the conversion implemented by
 `to_second_piola_kirchhoff` uses the convention
-\(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\).
+$(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\$.
 
 The element-side convention must be matched explicitly:
 
 - If the element expects
-  \(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\), use `C_mat` as
+  $(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\)$, use `C_mat` as
   returned (currently the code returns `C_mat`).
 - If it expects
-  \(\partial\mathbf{S}/\partial\mathbf{C}\), use
-  \(\mathbb{C}/2\) instead.
+  $(\partial\mathbf{S}/\partial\mathbf{C}\)$, use
+  $\mathbb{C}/2\)$ instead.
 
-In Cartesian coordinates oomph-lib's deformed metric \(\mathbf{G}\) equals
-\(\mathbf{C}\). Therefore, for the convention returned here,
+In Cartesian coordinates oomph-lib's deformed metric $(\mathbf{G}\)$ equals
+&(\mathbf{C}\)$. Therefore, for the convention returned here,
 
 $$
 \frac{\partial\mathbf{S}}{\partial\mathbf{G}}
@@ -77,8 +77,8 @@ bool ok = law.compute_response(
 
 `F` is the current deformation gradient. On success, the method returns
 Kirchhoff stress, an updated state, and the spatial tangent. The finite-strain
-state stores the symmetric components of \(C_p^{-1}\), followed by accumulated
-equivalent plastic strain \(\bar\varepsilon_p\).
+state stores the symmetric components of $(C_p^{-1}\)$, followed by accumulated
+equivalent plastic strain $(\bar\varepsilon_p\)$.
 
 ### Small strain
 
@@ -94,8 +94,8 @@ bool ok = law.compute_response_small(
 ```
 
 The small-strain state stores the symmetric components of plastic strain
-\(\varepsilon_p\), followed by accumulated equivalent plastic strain
-\(\bar\varepsilon_p\).
+$(\varepsilon_p\)$, followed by accumulated equivalent plastic strain
+$(\bar\varepsilon_p\)$.
 
 Both state layouts contain seven values: three diagonal tensor components,
 three off-diagonal components, and one scalar hardening variable. The state
@@ -136,7 +136,7 @@ enter either plastic solver.
   non-monotonic hardening are not supported by the radial-return bracket
   assumptions.
 - The finite-strain implementation uses isotropic Hencky elasticity and the
-  multiplicative plastic state \(C_p^{-1}\). Its return map operates on elastic
+  multiplicative plastic state $(C_p^{-1}\)$. Its return map operates on elastic
   logarithmic strain.
 - The general Newton method is a general solver structure for smooth yield
   criteria, but that does not make arbitrary non-coaxial finite-strain models
