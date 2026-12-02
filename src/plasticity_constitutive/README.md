@@ -35,7 +35,7 @@ $$
   c_{\tau\,ijkl}.
 $$
 
-Here \(\mathbf{C}=\mathbf{F}^{T}\mathbf{F}\) is the right Cauchy-Green
+Here $\mathbf{C}=\mathbf{F}^{T}\mathbf{F}$ is the right Cauchy-Green
 deformation tensor, and \(\mathbb{C}\) denotes the fourth-order material
 tangent returned in `C_mat`. Thus, the conversion implemented by
 `to_second_piola_kirchhoff` uses the convention
