@@ -2,32 +2,41 @@
 #define HARDENING_LAW_HEADER
 #include "plasticity_tensor.h"
 
-
-/* Isotropic hardening law: yield stress sigma_y as a function of the
-equivalent plastic strain ebar_p, and its slope. */
-//Here the user can choose between Linear hardening, Voce hardening, and Swift hardening.
+//-------------------------------------------------------------------------------------------------------------
+// Name: hardening_law.h
 //
-// Contract:
-// ebar_p is the accumulated equivalent plastic strain and must be finite
-// and non-negative (ebar_p >= 0).
-// The caller is responsible for enforcing this condition.
-// sigma_y() returns the yield stress.
-// dsigma_y() returns its derivative with respect to ebar_p.
+// Purpose: Isotropic hardening law: yield stress (sigma_y) as a function of the equivalent accuumulated
+// plastic strain (ebar_p), and its slope with respect to ebar_p (dsigma_y).
+//
+// Output: Sending sigma_y and dsigma_y to return_map.
+//
+// Clarification: Isotropic hardening is governed by a single scalar internal variable,
+// the accumulated equivalent plastic strain (ebar_p). Its evolution is governed by a plastic multiplier rate,
+// which in here is ebar_p_dot = gamma_dot. However, the evolution of the plastic multiplier happens during the
+// plastic constitutive update.
+// Linear hardening, Voce hardening, and Swift hardening have been defined here. 
+// 
+// Extension: Other types of isotropic hardening can be easily added to HardeningLaw. 
+// To add anisotropic hardening or other types of hardening models, changes must be made to the main class.
+// This code is for associative flow where Ψ = Φ, so the flow direction is the yield normal N = ∂Φ/∂τ .
+//-------------------------------------------------------------------------------------------------------------
+
 
 namespace plast{
 
+  //isotropic hardening
   class HardeningLaw{
   public:
     virtual ~HardeningLaw() {}
-    virtual double sigma_y(double ebar_p) const = 0; //yield stress sigma_y(ebar_p).
-    virtual double dsigma_y(double ebar_p) const = 0;  //slope d sigma_y / d ebar_p (must be >= 0).
+    virtual double sigma_y(double ebar_p) const = 0; //yield stress
+    virtual double dsigma_y(double ebar_p) const = 0;  //d sigma_y / d ebar_p
 
-    // Check whether ebar_p belongs to the hardening law's domain
+    //check whether ebar_p belongs to the hardening law's domain
     virtual bool is_valid(double ebar_p) const = 0;
   };
 
 
-  //linear hardening: sigma_y = sigma0 + H*ebar_p
+  //linear hardening
   class LinearHardening : public HardeningLaw{
   public:
     LinearHardening(double sigma0, double H);
@@ -40,7 +49,7 @@ namespace plast{
     double m_H;
   };
 
-  //Voce hardening: sigma_y = sigma0 + (sigma_inf - sigma0)(1 - exp(-delta*ebar_p)) + H*ebar_p
+  //Voce hardening
   class VoceHardening : public HardeningLaw{
   public:
     VoceHardening(double sigma0, double sigma_inf, double delta, double H);
@@ -55,7 +64,7 @@ namespace plast{
     double m_H;
   };
 
-  //Swift hardening: sigma_y = K*(eps0 + ebar_p)^n
+  //Swift hardening
   class SwiftHardening : public HardeningLaw{
   public:
     SwiftHardening(double K, double eps0, double n);
