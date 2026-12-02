@@ -14,7 +14,7 @@ formulation uses a multiplicative plastic state and logarithmic elastic strain.
 The second Piola-Kirchhoff stress is obtained from the Kirchhoff stress as
 
 $$
-S_{AB}=F^{-1}_{Ai}\,\tau_{ij}\,F^{-T}_{jB},
+S_{AB}=F^{-1}_{Ai}\\tau_{ij}\F^{-T}_{jB},
 \qquad\text{or, in matrix form,}\qquad
 \mathbf{S}=\mathbf{F}^{-1}\boldsymbol{\tau}\mathbf{F}^{-T}.
 $$
@@ -22,7 +22,7 @@ $$
 The spatial tangent conversion first forms
 
 $$
-c_{\tau\,ijkl}=J\,a_{ijkl}-\delta_{ik}\tau_{jl},
+c_{\tau\,ijkl}=J\a_{ijkl}-\delta_{ik}\tau_{jl},
 \qquad J=\det(\mathbf{F}),
 $$
 
@@ -31,7 +31,7 @@ then pulls it back to the material configuration:
 $$
 \mathbb{C}_{ABCD}
 =2\frac{\partial S_{AB}}{\partial C_{CD}}
-=F^{-1}_{Ai}\,F^{-1}_{Bj}\,F^{-1}_{Ck}\,F^{-1}_{Dl}\,
+=F^{-1}_{Ai}\F^{-1}_{Bj}\F^{-1}_{Ck}\F^{-1}_{Dl}\
   c_{\tau\,ijkl}.
 $$
 
@@ -39,12 +39,12 @@ Here $\mathbf{C}=\mathbf{F}^{T}\mathbf{F}$ is the right Cauchy-Green
 deformation tensor, and $(\mathbb{C}\$ denotes the fourth-order material
 tangent returned in `C_mat`. Thus, the conversion implemented by
 `to_second_piola_kirchhoff` uses the convention
-$(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\$.
+$(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\$.
 
 The element-side convention must be matched explicitly:
 
 - If the element expects
-  $(\mathbb{C}=2\,\partial\mathbf{S}/\partial\mathbf{C}\)$, use `C_mat` as
+  $(\mathbb{C}=2\\partial\mathbf{S}/\partial\mathbf{C}\)$, use `C_mat` as
   returned (currently the code returns `C_mat`).
 - If it expects
   $(\partial\mathbf{S}/\partial\mathbf{C}\)$, use
