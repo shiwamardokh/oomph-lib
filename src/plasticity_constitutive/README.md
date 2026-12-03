@@ -51,7 +51,7 @@ The element-side convention must be matched explicitly:
   $(\mathbb{C}/2\)$ instead.
 
 In Cartesian coordinates oomph-lib's deformed metric $(\mathbf{G}\)$ equals
-&(\mathbf{C}\)$. Therefore, for the convention returned here,
+&(\mathbf{C})$. Therefore, for the convention returned here,
 
 $$
 \frac{\partial\mathbf{S}}{\partial\mathbf{G}}
