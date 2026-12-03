@@ -48,7 +48,7 @@ The element-side convention must be matched explicitly:
   returned (currently the code returns `C_mat`).
 - If it expects
   $(\partial\mathbf{S}/ \partial\mathbf{C}\)$, use
-  $\mathbb{C}/2\)$ instead.
+  $(\mathbb{C}/2\)$ instead.
 
 In Cartesian coordinates oomph-lib's deformed metric $(\mathbf{G}\)$ equals
 &(\mathbf{C}\)$. Therefore, for the convention returned here,
